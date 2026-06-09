@@ -29,7 +29,17 @@ function Gameboard() {
     }
   };
 
-  return { getBoard, placeMarker };
+  const printBoard = () => {
+    for (let i = 0; i < rows; i++){
+      let rowValues = `row ${i}: ${board[i][0]}`;
+      for (let j = 1; j < columns; j++) {
+        rowValues = `${rowValues} ${board[i][j]}`;
+      }
+      console.log(rowValues);
+    }
+  }
+
+  return { getBoard, placeMarker, printBoard };
 }
 
 function GameController(
@@ -58,8 +68,8 @@ function GameController(
   const getActivePlayer = () => activePlayer;
 
   const printNewRound = () => {
-    console.log(board.getBoard());
     console.log(`${getActivePlayer().name}'s turn`);
+    board.printBoard();
   }
 
   const playRound = (row, column) => {
