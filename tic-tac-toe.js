@@ -90,11 +90,8 @@ function GameController(
     return winConditionMet;
   }
 
-  const transposeBoard =
-    (board) => board[0].map((_, colIndex) => board.map(row => row[colIndex]));
-
   const columnWinConditionMet = (board) => {
-    const transpose = transposeBoard(board);
+    const transpose = board[0].map((_, colIndex) => board.map(row => row[colIndex]));
     return rowWinConditionMet(transpose);;
   }
 
