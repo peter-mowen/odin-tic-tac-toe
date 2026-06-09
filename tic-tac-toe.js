@@ -98,9 +98,41 @@ function GameController(
     return rowWinConditionMet(transpose);;
   }
 
+  diagonalWinConditionMet = (board) => {
+    return mainDiagonalWinConditionMet(board) ||
+           antidiagonalWinConditionMet(board);
+  }
+
+  mainDiagonalWinConditionMet = (board) => {
+    let winConditionMet = true;
+    const topLeftCellValue = board[0][0];
+    if (topLeftCellValue === 0) {
+      // no marker in top left cell, so no winner yet
+      winConditionMet = false;
+    } else {
+      for (let i = 1; i < board.length; i++) {
+        if (topLeftCellValue != board[i][i]) {
+          winConditionMet = false;
+          break;
+        }
+      }
+    }
+
+    return winConditionMet;
+  }
+
+  antidiagonalWinConditionMet = (board) => {
+    const rotate90 = board[0].map((val, index) => board.map(row => row[index]).reverse());
+    console.log(rotate90);
+    return mainDiagonalWinConditionMet(rotate90);
+  }
+
   const winConditionMet = () => {
     const board = gameboard.getBoard();
-    if (rowWinConditionMet(board) || columnWinConditionMet(board)) {
+    if (rowWinConditionMet(board) ||
+        columnWinConditionMet(board) ||
+        diagonalWinConditionMet(board)
+      ) {
       winningPlayer = activePlayer.name;
       gameOver = true;
       return true;
