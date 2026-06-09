@@ -121,7 +121,6 @@ function GameController(
 
   antidiagonalWinConditionMet = (board) => {
     const rotate90 = board[0].map((val, index) => board.map(row => row[index]).reverse());
-    console.log(rotate90);
     return mainDiagonalWinConditionMet(rotate90);
   }
 
@@ -169,7 +168,12 @@ function GameController(
     if (placedMarker) {
       if (winConditionMet()) {
         gameOver = true;
-        console.log(`${activePlayer.name} wins!`);
+
+        if (gameTied) {
+          console.log(`It's a tie!`);
+        } else {
+          console.log(`${activePlayer.name} wins!`);
+        }
       } else {
         switchPlayerTurn();
       }
@@ -223,7 +227,6 @@ function ScreenController() {
     playerTurnDiv.textContent = playerTurnText;
 
     // Render board squares
-    console.log(board.length);
     for (let i = 0; i < board.length; i++) {
       const row = board[i];
       for (let j = 0; j < row.length; j++) {
