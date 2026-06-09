@@ -76,9 +76,8 @@ function GameController(
     gameboard.printBoard();
   }
 
-  const rowWinConditionMet = () => {
+  const rowWinConditionMet = (board) => {
     let winConditionMet = false;
-    const board = gameboard.getBoard();
 
     for (let i = 0; i < board.length; i++) {
       const row = board[i];
@@ -91,8 +90,17 @@ function GameController(
     return winConditionMet;
   }
 
+  const transposeBoard =
+    (board) => board[0].map((_, colIndex) => board.map(row => row[colIndex]));
+
+  const columnWinConditionMet = (board) => {
+    const transpose = transposeBoard(board);
+    return rowWinConditionMet(transpose);;
+  }
+
   const winConditionMet = () => {
-    if (rowWinConditionMet()) {
+    const board = gameboard.getBoard();
+    if (rowWinConditionMet(board) || columnWinConditionMet(board)) {
       winningPlayer = activePlayer.name;
       gameOver = true;
       return true;
