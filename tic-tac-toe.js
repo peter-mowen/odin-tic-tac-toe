@@ -201,9 +201,36 @@ function GameController(
 }
 
 function ScreenController() {
-  const game = GameController();
+  let game = {};
   const playerTurnDiv = document.getElementById('turn');
   const boardDiv = document.getElementById('board');
+  const playBtn = document.getElementById('play-btn');
+  const gameDiv = document.querySelector('.game');
+
+  playBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    const playerNameForm = event.currentTarget.closest('.add-player-names-form');
+
+    const formData = new FormData(playerNameForm, playBtn);
+
+    const playerOneName = formData.get('player-one-name');
+    const playerTwoName = formData.get('player-two-name');
+
+    if (!playerOneName) {
+      playerOneName = "Player One";
+    }
+
+    if (!playerTwoName) {
+      playerTwoName = "Player Two";
+    }
+
+    game = GameController(playerOneName, playerTwoName);
+
+    playerNameForm.classList.add('hidden');
+    gameDiv.classList.remove('hidden');
+    updateScreen();
+  });
 
   const updateScreen = () => {
     // clear the board
@@ -260,8 +287,6 @@ function ScreenController() {
   }
 
   boardDiv.addEventListener("click", clickHandlerBoard);
-
-  updateScreen();
 }
 
 ScreenController();
