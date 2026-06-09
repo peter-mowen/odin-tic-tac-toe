@@ -21,7 +21,12 @@ function Gameboard() {
   const getBoard = () => board;
 
   const placeMarker = (row, column, player) => {
-    board[row][column] = player;
+    if (!board[row][column]) {
+      board[row][column] = player;
+      return true;
+    } else {
+      return false
+    }
   };
 
   return { getBoard, placeMarker };
