@@ -181,8 +181,11 @@ function ScreenController() {
     const board = game.getBoard();
     const player = game.getActivePlayer();
 
-    // display players turn
-    playerTurnDiv.textContent = `${player.name}'s turn...`;
+    if (game.getGameOver()) {
+      playerTurnDiv.textContent = `${player.name} wins!`;
+    } else {
+      playerTurnDiv.textContent = `${player.name}'s turn...`;
+    }
 
     // Render board squares
     console.log(board.length);
@@ -192,18 +195,33 @@ function ScreenController() {
         const cellButton = document.createElement("button");
         cellButton.dataset.id = `${i},${j}`;
         const cellImg = document.createElement("img");
-        // if (board[i][j] != 0) {
-        //   if (board[i][j] == 1) {
-        //     cellImg.src = "./icons/x.svg";
-        //   } else {
-        //     cellImg.src = "./icons/o.svg";
-        //   }
-        // }
+        if (board[i][j] != 0) {
+          if (board[i][j] == 1) {
+            cellImg.src = "./icons/x.svg";
+          } else {
+            cellImg.src = "./icons/o.svg";
+          }
+        }
         cellButton.appendChild(cellImg);
         boardDiv.appendChild(cellButton);
       }
     }
   }
+
+  // Add event listener for the board
+  function clickHandlerBoard(e) {
+    const cellID = e.target.dataset.id;
+
+    if (!cellID) return;
+
+    const [row, column] = cellID.split(",");
+
+    game.playRound(row, column);
+
+    updateScreen();
+  }
+
+  boardDiv.addEventListener("click", clickHandlerBoard);
 
   updateScreen();
 }
