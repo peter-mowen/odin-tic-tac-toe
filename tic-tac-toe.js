@@ -46,7 +46,7 @@ function GameController(
   playerOneName = "Player One",
   playerTwoName = "Player Two"
 ) {
-  const board = Gameboard();
+  const gameboard = Gameboard();
 
   players = [
     {
@@ -61,6 +61,8 @@ function GameController(
 
   let activePlayer = players[0];
 
+  let gameOver = false;
+
   const switchPlayerTurn = () => {
     activePlayer = activePlayer === players[0] ? players[1] : players[0];
   }
@@ -68,30 +70,65 @@ function GameController(
   const getActivePlayer = () => activePlayer;
 
   const printNewRound = () => {
-    console.log(`${getActivePlayer().name}'s turn`);
-    board.printBoard();
+    if (!gameOver) {
+      console.log(`${activePlayer.name}'s turn`);
+    }
+    gameboard.printBoard();
+  }
+
+  const rowWinConditionMet = () => {
+    let winConditionMet = false;
+    const board = gameboard.getBoard();
+
+    for (let i = 0; i < board.length; i++) {
+      const row = board[i];
+      winConditionMet = row.every(cell => (row[0] != 0)&&(cell === row[0]));
+      if (winConditionMet) {
+        break;
+      }
+    }
+
+    return winConditionMet;
+  }
+
+  const winConditionMet = () => {
+    if (rowWinConditionMet()) {
+      winningPlayer = activePlayer.name;
+      gameOver = true;
+      return true;
+    }
   }
 
   const playRound = (row, column) => {
-    console.log(`${getActivePlayer().name}'s marker in ${row},${column}`);
 
-    const placedMarker = board.placeMarker(row, column, getActivePlayer().marker);
+    if (gameOver) {
+      console.log(`Game is already over. ${activePlayer.name} won!`);
+      return;
+    }
+
+    console.log(`${activePlayer.name}'s marker in ${row},${column}`);
+
+    const placedMarker = gameboard.placeMarker(row, column, getActivePlayer().marker);
 
     if (placedMarker) {
-      switchPlayerTurn();
-      // check for win condition
+      if (winConditionMet()) {
+        gameOver = true;
+        console.log(`${activePlayer.name} wins!`);
+      } else {
+        switchPlayerTurn();
+      }
     } else {
       console.log('That square was already occupied. Repeating round.');
     }
 
     printNewRound();
-
-    return placedMarker;
   }
+
+  const getGameOver = () => gameOver;
 
   printNewRound();
 
-  return { switchPlayerTurn, getActivePlayer, printNewRound, playRound };
+  return { switchPlayerTurn, getActivePlayer, printNewRound, playRound, getGameOver };
 }
 
 const gameController = GameController();
