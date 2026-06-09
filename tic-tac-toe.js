@@ -81,7 +81,7 @@ function GameController(
       switchPlayerTurn();
       // check for win condition
     } else {
-      console.log('That square was already occupied. Repeating round');
+      console.log('That square was already occupied. Repeating round.');
     }
 
     printNewRound();
