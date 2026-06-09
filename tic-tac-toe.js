@@ -165,7 +165,47 @@ function GameController(
 
   printNewRound();
 
-  return { switchPlayerTurn, getActivePlayer, printNewRound, playRound, getGameOver };
+  return { switchPlayerTurn, getActivePlayer, printNewRound, playRound, getGameOver, getBoard: gameboard.getBoard };
 }
 
-const gameController = GameController();
+function ScreenController() {
+  const game = GameController();
+  const playerTurnDiv = document.getElementById('turn');
+  const boardDiv = document.getElementById('board');
+
+  const updateScreen = () => {
+    // clear the board
+    boardDiv.textContent = ""
+
+    // get the newest version of the board and player turn
+    const board = game.getBoard();
+    const player = game.getActivePlayer();
+
+    // display players turn
+    playerTurnDiv.textContent = `${player.name}'s turn...`;
+
+    // Render board squares
+    console.log(board.length);
+    for (let i = 0; i < board.length; i++) {
+      const row = board[i];
+      for (let j = 0; j < row.length; j++) {
+        const cellButton = document.createElement("button");
+        cellButton.dataset.id = `${i},${j}`;
+        const cellImg = document.createElement("img");
+        // if (board[i][j] != 0) {
+        //   if (board[i][j] == 1) {
+        //     cellImg.src = "./icons/x.svg";
+        //   } else {
+        //     cellImg.src = "./icons/o.svg";
+        //   }
+        // }
+        cellButton.appendChild(cellImg);
+        boardDiv.appendChild(cellButton);
+      }
+    }
+  }
+
+  updateScreen();
+}
+
+ScreenController();
