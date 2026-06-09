@@ -32,4 +32,39 @@ function Gameboard() {
   return { getBoard, placeMarker };
 }
 
-const gameboard = Gameboard();
+function GameController(
+  playerOneName = "Player One",
+  playerTwoName = "Player Two"
+) {
+  const board = Gameboard();
+
+  players = [
+    {
+      name: playerOneName,
+      marker: 1
+    },
+    {
+      name: playerTwoName,
+      marker: 2
+    }
+  ]
+
+  let activePlayer = players[0];
+
+  const switchPlayerTurn = () => {
+    activePlayer = activePlayer === players[0] ? players[1] : players[0];
+  }
+
+  const getActivePlayer = () => activePlayer;
+
+  const printNewRound = () => {
+    console.log(board.getBoard());
+    console.log(`${getActivePlayer().name}'s turn`);
+  }
+
+  printNewRound();
+
+  return { switchPlayerTurn, getActivePlayer, printNewRound };
+}
+
+const gameController = GameController();
