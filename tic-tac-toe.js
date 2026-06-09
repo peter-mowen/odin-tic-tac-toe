@@ -62,6 +62,7 @@ function GameController(
   let activePlayer = players[0];
 
   let gameOver = false;
+  let gameTied = false;
 
   const switchPlayerTurn = () => {
     activePlayer = activePlayer === players[0] ? players[1] : players[0];
@@ -124,11 +125,29 @@ function GameController(
     return mainDiagonalWinConditionMet(rotate90);
   }
 
+  // call this after checking for every other win condition
+  const tieConditionMet = (board) => {
+    let tied = true;
+
+    for (let i = 0; i < board.length; i++) {
+      const row = board[i];
+      for (j = 0; j < row.length; j++) {
+        if (board[i][j] === 0) {
+          tied = false;
+          break;
+        }
+      }
+    }
+    gameTied = tied;
+    return gameTied;
+  }
+
   const winConditionMet = () => {
     const board = gameboard.getBoard();
     if (rowWinConditionMet(board) ||
         columnWinConditionMet(board) ||
-        diagonalWinConditionMet(board)
+        diagonalWinConditionMet(board) ||
+        tieConditionMet(board)
       ) {
       winningPlayer = activePlayer.name;
       gameOver = true;
@@ -162,10 +181,19 @@ function GameController(
   }
 
   const getGameOver = () => gameOver;
+  const getGameTied = () => gameTied;
 
   printNewRound();
 
-  return { switchPlayerTurn, getActivePlayer, printNewRound, playRound, getGameOver, getBoard: gameboard.getBoard };
+  return {
+    switchPlayerTurn,
+    getActivePlayer,
+    printNewRound,
+    playRound,
+    getGameOver,
+    getGameTied,
+    getBoard: gameboard.getBoard
+  };
 }
 
 function ScreenController() {
@@ -181,11 +209,18 @@ function ScreenController() {
     const board = game.getBoard();
     const player = game.getActivePlayer();
 
+    let playerTurnText = "";
     if (game.getGameOver()) {
-      playerTurnDiv.textContent = `${player.name} wins!`;
+      if (game.getGameTied()) {
+        playerTurnText = "It's a tie!"
+      } else {
+        playerTurnText = `${player.name} wins!`;
+      }
     } else {
-      playerTurnDiv.textContent = `${player.name}'s turn...`;
+      playerTurnText = `${player.name}'s turn...`;
     }
+
+    playerTurnDiv.textContent = playerTurnText;
 
     // Render board squares
     console.log(board.length);
