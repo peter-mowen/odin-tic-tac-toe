@@ -62,9 +62,26 @@ function GameController(
     console.log(`${getActivePlayer().name}'s turn`);
   }
 
+  const playRound = (row, column) => {
+    console.log(`${getActivePlayer().name}'s marker in ${row},${column}`);
+
+    const placedMarker = board.placeMarker(row, column, getActivePlayer().marker);
+
+    if (placedMarker) {
+      switchPlayerTurn();
+      // check for win condition
+    } else {
+      console.log('That square was already occupied. Repeating round');
+    }
+
+    printNewRound();
+
+    return placedMarker;
+  }
+
   printNewRound();
 
-  return { switchPlayerTurn, getActivePlayer, printNewRound };
+  return { switchPlayerTurn, getActivePlayer, printNewRound, playRound };
 }
 
 const gameController = GameController();
