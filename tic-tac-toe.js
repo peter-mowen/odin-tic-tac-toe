@@ -206,6 +206,9 @@ function ScreenController() {
   const boardDiv = document.getElementById('board');
   const playBtn = document.getElementById('play-btn');
   const gameDiv = document.querySelector('.game');
+  const buttonDiv = document.querySelector('.button-container');
+  const playAgainBtn = document.getElementById('btn-play-again');
+  const resetBtn = document.getElementById('btn-reset');
 
   playBtn.addEventListener('click', (event) => {
     event.preventDefault();
@@ -247,6 +250,7 @@ function ScreenController() {
       } else {
         playerTurnText = `${player.name} wins!`;
       }
+      buttonDiv.classList.remove('hidden');
     } else {
       playerTurnText = `${player.name}'s turn...`;
     }
@@ -287,6 +291,20 @@ function ScreenController() {
   }
 
   boardDiv.addEventListener("click", clickHandlerBoard);
+
+  function playAgain(event) {
+    // TODO: implement play again logic
+    console.log('Play Again');
+  }
+
+  playAgainBtn.addEventListener("click", playAgain);
+
+  function resetGame(event) {
+    // TODO: implement reset logic
+    console.log('Reset');
+  }
+
+  resetBtn.addEventListener("click", resetGame);
 }
 
 ScreenController();
