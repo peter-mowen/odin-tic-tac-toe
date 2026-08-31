@@ -10,11 +10,12 @@ function Gameboard() {
   const columns = rows; // tic tac toe boards are usually squares
   const board = [];
 
-  // initialize board
-  for (let i = 0; i < rows; i++) {
-    board[i] = []
-    for (let j = 0; j < columns; j++) {
-      board[i].push(0);
+  const initializeBoard = () => {
+    for (let i = 0; i < rows; i++) {
+      board[i] = []
+      for (let j = 0; j < columns; j++) {
+        board[i].push(0);
+      }
     }
   }
 
@@ -39,7 +40,9 @@ function Gameboard() {
     }
   }
 
-  return { getBoard, placeMarker, printBoard };
+  initializeBoard();
+
+  return { initializeBoard, getBoard, placeMarker, printBoard };
 }
 
 function GameController(
@@ -59,10 +62,16 @@ function GameController(
     }
   ]
 
-  let activePlayer = players[0];
+  let activePlayer = null;
+  let gameOver = null;
+  let gameTied = null;
 
-  let gameOver = false;
-  let gameTied = false;
+  const initializeGameController = () => {
+    activePlayer = players[0];
+
+    gameOver = false;
+    gameTied = false;
+  }
 
   const switchPlayerTurn = () => {
     activePlayer = activePlayer === players[0] ? players[1] : players[0];
@@ -184,8 +193,15 @@ function GameController(
     printNewRound();
   }
 
+  const playAgain = () => {
+    gameboard.initializeBoard();
+    initializeGameController();
+  }
+
   const getGameOver = () => gameOver;
   const getGameTied = () => gameTied;
+
+  initializeGameController();
 
   printNewRound();
 
@@ -194,6 +210,7 @@ function GameController(
     getActivePlayer,
     printNewRound,
     playRound,
+    playAgain,
     getGameOver,
     getGameTied,
     getBoard: gameboard.getBoard
@@ -293,8 +310,9 @@ function ScreenController() {
   boardDiv.addEventListener("click", clickHandlerBoard);
 
   function playAgain(event) {
-    // TODO: implement play again logic
     console.log('Play Again');
+    game.playAgain();
+    updateScreen();
   }
 
   playAgainBtn.addEventListener("click", playAgain);
