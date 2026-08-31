@@ -226,11 +226,10 @@ function ScreenController() {
   const buttonDiv = document.querySelector('.button-container');
   const playAgainBtn = document.getElementById('btn-play-again');
   const resetBtn = document.getElementById('btn-reset');
+  const playerNameForm = document.querySelector('.add-player-names-form')
 
   playBtn.addEventListener('click', (event) => {
     event.preventDefault();
-
-    const playerNameForm = event.currentTarget.closest('.add-player-names-form');
 
     const formData = new FormData(playerNameForm, playBtn);
 
@@ -318,8 +317,12 @@ function ScreenController() {
   playAgainBtn.addEventListener("click", playAgain);
 
   function resetGame(event) {
-    // TODO: implement reset logic
     console.log('Reset');
+
+    gameDiv.classList.add('hidden');
+
+    playerNameForm.reset();
+    playerNameForm.classList.remove('hidden');
   }
 
   resetBtn.addEventListener("click", resetGame);
