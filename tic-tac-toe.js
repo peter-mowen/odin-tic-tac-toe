@@ -234,8 +234,8 @@ function ScreenController() {
 
     const formData = new FormData(playerNameForm, playBtn);
 
-    const playerOneName = formData.get('player-one-name');
-    const playerTwoName = formData.get('player-two-name');
+    let playerOneName = formData.get('player-one-name');
+    let playerTwoName = formData.get('player-two-name');
 
     if (!playerOneName) {
       playerOneName = "Player One";
